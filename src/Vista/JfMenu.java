@@ -60,12 +60,12 @@ public class JfMenu extends javax.swing.JFrame {
         });
         jMenu1.add(JimProductos);
 
-        JimPedidos.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        JimPedidos.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_X, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         JimPedidos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/Pedidos.png"))); // NOI18N
         JimPedidos.setText("Pedidos");
         jMenu1.add(JimPedidos);
 
-        JimSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Z, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        JimSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         JimSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/Salir.png"))); // NOI18N
         JimSalir.setText("Salir");
         JimSalir.addActionListener(new java.awt.event.ActionListener() {
