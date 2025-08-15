@@ -13,8 +13,11 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Date;
 
+import javax.swing.JFrame;
+import javax.swing.*;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author mauri
@@ -108,7 +111,7 @@ public class ControladorProductos implements ActionListener {
     private void recargarTabla() {
         DefaultTableModel m = new DefaultTableModel(
             new Object[]{"ID","Nombre","Precio","Caducidad","Cantidad","Proveedor"}, 0);
-        vista.TblProductos.setModel(m);                    // <<--- USANDO TblProductos
+        vista.TblProductos.setModel(db.mostrarTabla());                    // <<--- USANDO TblProductos
 
         ResultSet rs = db.todos(0);
         try {
