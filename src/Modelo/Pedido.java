@@ -3,7 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Modelo;
-
+import java.util.Date;
 /**
  *
  * @author cresp
@@ -12,7 +12,7 @@ public class Pedido {
     private int idPedido;
     private String nombreCliente;
     private String telefono;
-    private String fecha;
+    private Date fecha;
     private String nombreProducto;
     private int cantidad;
 
@@ -20,13 +20,13 @@ public class Pedido {
     this.idPedido = 0;
     this.nombreCliente = "";
     this.telefono = "";
-    this.fecha = "";
+    this.fecha = new Date();
     this.nombreProducto = "";
     this.cantidad = 0;
 }
     
     
-    public Pedido(int idPedido, String nombreCliente, String telefono, String fecha, String nombreProducto, int cantidad) {
+    public Pedido(int idPedido, String nombreCliente, String telefono, Date fecha, String nombreProducto, int cantidad) {
         this.idPedido = idPedido;
         this.nombreCliente = nombreCliente;
         this.telefono = telefono;
@@ -68,11 +68,11 @@ public class Pedido {
         this.telefono = telefono;
     }
 
-    public String getFecha() {
+    public Date getFecha() {
         return fecha;
     }
 
-    public void setFecha(String fecha) {
+    public void setFecha(Date fecha) {
         this.fecha = fecha;
     }
 
