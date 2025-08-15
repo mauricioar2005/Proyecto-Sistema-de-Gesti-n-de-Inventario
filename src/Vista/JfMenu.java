@@ -3,7 +3,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package Vista;
-
+import Controlador.ControladorProductos;
+import Modelo.Productos;
+import java.awt.Dimension;
+import javax.swing.JInternalFrame;
+import javax.swing.JOptionPane;
 /**
  *
  * @author cresp
@@ -15,6 +19,8 @@ public class JfMenu extends javax.swing.JFrame {
      */
     public JfMenu() {
         initComponents();
+        setLocationRelativeTo(null);
+        setExtendedState(javax.swing.JFrame.MAXIMIZED_BOTH);
     }
 
     /**
@@ -26,7 +32,7 @@ public class JfMenu extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jPanel1 = new javax.swing.JPanel();
+        Pantalla = new javax.swing.JDesktopPane();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
         JimProductos = new javax.swing.JMenuItem();
@@ -35,16 +41,14 @@ public class JfMenu extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setBackground(new java.awt.Color(0, 102, 102));
-
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        javax.swing.GroupLayout PantallaLayout = new javax.swing.GroupLayout(Pantalla);
+        Pantalla.setLayout(PantallaLayout);
+        PantallaLayout.setHorizontalGroup(
+            PantallaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 517, Short.MAX_VALUE)
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+        PantallaLayout.setVerticalGroup(
+            PantallaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 367, Short.MAX_VALUE)
         );
 
@@ -63,6 +67,11 @@ public class JfMenu extends javax.swing.JFrame {
         JimPedidos.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_X, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         JimPedidos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Assets/Pedidos.png"))); // NOI18N
         JimPedidos.setText("Pedidos");
+        JimPedidos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                JimPedidosActionPerformed(evt);
+            }
+        });
         jMenu1.add(JimPedidos);
 
         JimSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_S, java.awt.event.InputEvent.CTRL_DOWN_MASK));
@@ -83,23 +92,66 @@ public class JfMenu extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(Pantalla, javax.swing.GroupLayout.Alignment.TRAILING)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(Pantalla, javax.swing.GroupLayout.Alignment.TRAILING)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+
+    // ===== Utilidad: centrar y mostrar cualquier JInternalFrame en Pantalla =====
+    private void openInDesktop(JInternalFrame frame, int w, int h) {
+        frame.setSize(w, h);
+        Pantalla.add(frame);
+
+        Dimension desk = Pantalla.getSize();
+        Dimension win  = frame.getSize();
+        frame.setLocation((desk.width - win.width) / 2, (desk.height - win.height) / 2);
+
+        frame.setVisible(true);
+        try { frame.setSelected(true); } catch (java.beans.PropertyVetoException ignored) {}
+    }
+    
     private void JimProductosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JimProductosActionPerformed
         // TODO add your handling code here:
+
+        Productos productos = new Productos();        
+        JifProductos prod = new JifProductos();
+        ControladorProductos controladorproductos = new ControladorProductos(productos, prod);
+        
+        prod.resize(632,817);
+        
+                // Centrar contenedor
+        java.awt.Dimension pantallaSize = this.Pantalla.getSize();
+        java.awt.Dimension FrameSize = prod.getSize();
+        prod.setLocation((pantallaSize.width- FrameSize.width)-2,
+                (pantallaSize.height-FrameSize.height)/2);
+        
+        // mostrar
+        
+        this.Pantalla.add(prod);
+        prod.show();
+
     }//GEN-LAST:event_JimProductosActionPerformed
 
     private void JimSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JimSalirActionPerformed
         // TODO add your handling code here:
+                if (JOptionPane.YES_OPTION == JOptionPane.showConfirmDialog(
+                this, "¿Deseas salir?", "Sistema",
+                JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE)) {
+            System.exit(0);
+        }
     }//GEN-LAST:event_JimSalirActionPerformed
+
+    private void JimPedidosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JimPedidosActionPerformed
+        // TODO add your handling code here:
+                // Abrir tu InternalFrame de pedidos (cambia el nombre si el tuyo es diferente)
+       
+    }//GEN-LAST:event_JimPedidosActionPerformed
 
     /**
      * @param args the command line arguments
@@ -130,6 +182,7 @@ public class JfMenu extends javax.swing.JFrame {
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
+            @Override
             public void run() {
                 new JfMenu().setVisible(true);
             }
@@ -140,8 +193,8 @@ public class JfMenu extends javax.swing.JFrame {
     private javax.swing.JMenuItem JimPedidos;
     private javax.swing.JMenuItem JimProductos;
     private javax.swing.JMenuItem JimSalir;
+    private javax.swing.JDesktopPane Pantalla;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenuBar jMenuBar1;
-    private javax.swing.JPanel jPanel1;
     // End of variables declaration//GEN-END:variables
 }
