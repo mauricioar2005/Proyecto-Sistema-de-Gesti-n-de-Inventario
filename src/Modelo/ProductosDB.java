@@ -4,6 +4,7 @@
  */
 package Modelo;
 import java.sql.*;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author mauri
@@ -211,4 +212,37 @@ public class ProductosDB extends ManejadorDB{
         }
         return cantidad;
     }
+    
+    
+    public DefaultTableModel mostrarTabla(){
+        DefaultTableModel modelo = new DefaultTableModel();
+        
+        ProductosDB db = new ProductosDB();
+        ResultSet reg = db.todos(0);
+        
+        try{
+            //obtener los campos de la tabla
+            ResultSetMetaData metaData = reg.getMetaData();
+            int columnas = metaData.getColumnCount();
+            
+            //Agregar columnas
+                for (int i = 1; i <= columnas; i++){
+                    modelo.addColumn(metaData.getColumnLabel(i));
+                }
+                    
+                while (reg.next()){
+                    Object[] fila = new Object[columnas];
+                    for (int i = 1; i<=columnas; i++){
+                        fila[i - 1] = reg.getObject(i);
+                    }
+                    modelo.addRow(fila); //agregar los registros
+                }
+        } catch (SQLException e){
+            System.err.println("Surgio un error" + e.getMessage());
+        }
+        return modelo;
+    }
+    
+    
+    
 }
