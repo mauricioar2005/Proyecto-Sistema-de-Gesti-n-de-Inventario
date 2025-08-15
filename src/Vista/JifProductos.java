@@ -245,7 +245,7 @@ public class JifProductos extends javax.swing.JInternalFrame {
     public javax.swing.JButton BtnLimpiar;
     public javax.swing.JButton BtnNuevo;
     public com.toedter.calendar.JDateChooser JdcCaducidad;
-    public javax.swing.JTable TblProductos;
+    private javax.swing.JTable TblProductos;
     public javax.swing.JTextField TxtBuscar;
     public javax.swing.JTextField TxtCantidad;
     public javax.swing.JTextField TxtId;
