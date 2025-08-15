@@ -25,15 +25,14 @@ import javax.swing.table.DefaultTableModel;
  * @author mauri
  */
 public class ControladorProductos implements ActionListener {
-
-    private final JifProductos vista;
-    private final ProductosDB db;
+    private Productos productos;
+    private JifProductos vista;
+    private final ProductosDB db = new ProductosDB();
     private Productos modelo = new Productos();
 
-    public ControladorProductos(JifProductos vista) {
+    public ControladorProductos(Productos productos, JifProductos vista) {
+        this.productos = productos;
         this.vista = vista;
-        this.db = new ProductosDB();
-
         vista.BtnNuevo.addActionListener(this);
         vista.BtnGuardar.addActionListener(this);
         vista.BtnCancelar.addActionListener(this);
@@ -44,8 +43,27 @@ public class ControladorProductos implements ActionListener {
 
         deshabilitar();
         recargarTabla();
+        vista.TblProductos.setModel(db.mostrarTabla());
     }
 
+    public Productos getProductos() {
+        return productos;
+    }
+
+    public void setProductos(Productos productos) {
+        this.productos = productos;
+    }
+
+    public JifProductos getVista() {
+        return vista;
+    }
+
+    public void setVista(JifProductos vista) {
+        this.vista = vista;
+    }
+
+    
+    
     private void habilitar() {
         vista.TxtId.setEnabled(true);
         vista.TxtNombre.setEnabled(true);
@@ -57,13 +75,13 @@ public class ControladorProductos implements ActionListener {
     }
 
     private void deshabilitar() {
-        vista.TxtId.setEnabled(true); // queda para búsquedas
-        vista.TxtNombre.setEnabled(false);
-        vista.TxtPrecio.setEnabled(false);
-        vista.JdcCaducidad.setEnabled(false);
-        vista.TxtCantidad.setEnabled(false);
-        vista.TxtProveedor.setEnabled(false);
-        vista.BtnGuardar.setEnabled(false);
+        vista.TxtId.setEnabled(!true);
+        vista.TxtNombre.setEnabled(!true);
+        vista.TxtPrecio.setEnabled(!true);
+        vista.JdcCaducidad.setEnabled(!true);
+        vista.TxtCantidad.setEnabled(!true);
+        vista.TxtProveedor.setEnabled(!true);
+        vista.BtnGuardar.setEnabled(!true);
     }
 
     private void limpiar() {
@@ -130,11 +148,7 @@ public class ControladorProductos implements ActionListener {
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(vista, "Error cargando productos: " + e.getMessage(),
                     "Productos", JOptionPane.ERROR_MESSAGE);
-        } finally { try {
-            db.cerrar();
-            } catch (SQLException ignore) {
-                Logger.getLogger(ControladorProductos.class.getName()).log(Level.SEVERE, null, ignore);
-            }
+        } finally { db.cerrar();
 }
     }
 
