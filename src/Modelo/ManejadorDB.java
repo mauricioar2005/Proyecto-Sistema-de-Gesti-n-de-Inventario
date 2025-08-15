@@ -55,7 +55,7 @@ public abstract class ManejadorDB {
        return exito; 
        
     }
-    public void cerrar(){
+    public void cerrar() throws SQLException{
         if(!conexion.isClosed()) conexion.close();
     }
 }
