@@ -12,6 +12,8 @@ import java.awt.event.ActionListener;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Date;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import javax.swing.JFrame;
 import javax.swing.*;
@@ -128,7 +130,12 @@ public class ControladorProductos implements ActionListener {
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(vista, "Error cargando productos: " + e.getMessage(),
                     "Productos", JOptionPane.ERROR_MESSAGE);
-        } finally { db.cerrar(); }
+        } finally { try {
+            db.cerrar();
+            } catch (SQLException ignore) {
+                Logger.getLogger(ControladorProductos.class.getName()).log(Level.SEVERE, null, ignore);
+            }
+}
     }
 
     private void buscarPorId() {
