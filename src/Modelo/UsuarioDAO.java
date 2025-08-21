@@ -3,25 +3,28 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Modelo;
+
+import Modelo.ManejadorDB;
 import java.sql.*;
 
 /**
- *
- * @author Manuel
+ * DAO de usuarios: esquema mínimo (id, usuario, password)
  */
-   public class UsuarioDAO extends ManejadorDB {
+public class UsuarioDAO extends ManejadorDB {
 
-    /** Crea tabla si no existe (útil en desarrollo) */
+    private static final boolean USAR_HASH_SHA256 = false;
+
+    
     @Override
     public int crearTabla() {
         int filas = 0;
         strConsulta =
             "CREATE TABLE IF NOT EXISTS usuarios (" +
-            " id INT AUTO_INCREMENT PRIMARY KEY," +
-            " usuario VARCHAR(50) UNIQUE NOT NULL," +
-            " password VARCHAR(100) NOT NULL," +
-            " status TINYINT NOT NULL DEFAULT 1" +
-            ")";
+            "  id INT UNSIGNED NOT NULL AUTO_INCREMENT," +
+            "  usuario VARCHAR(50) UNIQUE NOT NULL," +
+            "  `password` VARCHAR(255) NOT NULL," +
+            "  PRIMARY KEY (id)" +
+            ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
         try {
             if (abrir()) {
                 pstm = conexion.prepareStatement(strConsulta);
@@ -32,21 +35,19 @@ import java.sql.*;
         } finally { cerrarSilencioso(); }
         return filas;
     }
-
-    /** === API que usará el controlador para el login === */
+    
     public boolean validar(String usuario, String contrasenia) {
         boolean ok = false;
-        strConsulta = "SELECT password, status FROM usuarios WHERE usuario=?";
+        strConsulta = USAR_HASH_SHA256
+            ? "SELECT 1 FROM usuarios WHERE usuario=? AND `password`=SHA2(?,256) LIMIT 1"
+            : "SELECT 1 FROM usuarios WHERE usuario=? AND `password`=? LIMIT 1";
         try {
             if (abrir()) {
                 pstm = conexion.prepareStatement(strConsulta);
                 pstm.setString(1, usuario);
+                pstm.setString(2, contrasenia);
                 registros = pstm.executeQuery();
-                if (registros.next()) {
-                    String passBD = registros.getString("password");
-                    int status = registros.getInt("status");
-                    ok = (status == 1) && contrasenia.equals(passBD);
-                }
+                ok = registros.next();
             }
         } catch (SQLException e) {
             System.err.println("validar(): " + e.getMessage());
@@ -54,7 +55,26 @@ import java.sql.*;
         return ok;
     }
 
-    /* ===== Implementaciones mínimas de los abstractos ===== */
+    
+    public int registrar(String usuario, String contrasenia) {
+        int filas = 0;
+        strConsulta = USAR_HASH_SHA256
+            ? "INSERT INTO usuarios (usuario, `password`) VALUES (?, SHA2(?,256))"
+            : "INSERT INTO usuarios (usuario, `password`) VALUES (?, ?)";
+        try {
+            if (abrir()) {
+                pstm = conexion.prepareStatement(strConsulta);
+                pstm.setString(1, usuario);
+                pstm.setString(2, contrasenia);
+                filas = pstm.executeUpdate();
+            }
+        } catch (SQLException e) {
+            System.err.println("registrar(usuario,pass): " + e.getMessage());
+        } finally { cerrarSilencioso(); }
+        return filas;
+    }
+
+    
     @Override public int registrar(Object obj) { return 0; }
     @Override public int actualizar(Object obj) { return 0; }
     @Override public int activar(Object obj) { return 0; }
@@ -69,4 +89,5 @@ import java.sql.*;
         cerrar();
     }
 }
+
 

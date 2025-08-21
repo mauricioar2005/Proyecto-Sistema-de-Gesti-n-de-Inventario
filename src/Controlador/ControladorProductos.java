@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 package Controlador;
+
 import Modelo.Productos;
 import Modelo.ProductosDB;
 import Vista.JifProductos;
@@ -11,6 +12,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -25,14 +27,15 @@ import javax.swing.table.DefaultTableModel;
  * @author mauri
  */
 public class ControladorProductos implements ActionListener {
+
     private Productos productos;
     private JifProductos vista;
     private final ProductosDB db = new ProductosDB();
-    private Productos modelo = new Productos();
 
     public ControladorProductos(Productos productos, JifProductos vista) {
         this.productos = productos;
         this.vista = vista;
+
         vista.BtnNuevo.addActionListener(this);
         vista.BtnGuardar.addActionListener(this);
         vista.BtnCancelar.addActionListener(this);
@@ -40,9 +43,7 @@ public class ControladorProductos implements ActionListener {
         vista.BtnCerrar.addActionListener(this);
         vista.BtnLimpiar.addActionListener(this);
         vista.BtnBuscar.addActionListener(this);
-
-        deshabilitar();
-        recargarTabla();
+        
         vista.TblProductos.setModel(db.mostrarTabla());
     }
 
@@ -62,151 +63,276 @@ public class ControladorProductos implements ActionListener {
         this.vista = vista;
     }
 
-    
-    
     private void habilitar() {
-        vista.TxtId.setEnabled(true);
-        vista.TxtNombre.setEnabled(true);
-        vista.TxtPrecio.setEnabled(true);
+        vista.txtFolio.setEnabled(true);
+        vista.txtNombre.setEnabled(true);
+        vista.txtPrecio.setEnabled(true);
         vista.JdcCaducidad.setEnabled(true);
-        vista.TxtCantidad.setEnabled(true);
-        vista.TxtProveedor.setEnabled(true);
+        vista.txtCantidad.setEnabled(true);
+        vista.txtProveedor.setEnabled(true);
         vista.BtnGuardar.setEnabled(true);
     }
 
     private void deshabilitar() {
-        vista.TxtId.setEnabled(!true);
-        vista.TxtNombre.setEnabled(!true);
-        vista.TxtPrecio.setEnabled(!true);
-        vista.JdcCaducidad.setEnabled(!true);
-        vista.TxtCantidad.setEnabled(!true);
-        vista.TxtProveedor.setEnabled(!true);
+        vista.txtFolio.setEnabled(!true);
+        vista.txtNombre.setEnabled(!true);
+        vista.txtPrecio.setEnabled(!true);
+        //vista.JdcCaducidad.setEnabled(!true);
+        vista.txtCantidad.setEnabled(!true);
+        vista.txtProveedor.setEnabled(!true);
         vista.BtnGuardar.setEnabled(!true);
     }
 
     private void limpiar() {
-        vista.TxtId.setText("");
-        vista.TxtNombre.setText("");
-        vista.TxtPrecio.setText("");
-        vista.JdcCaducidad.setDate(new Date());
-        vista.TxtCantidad.setText("");
-        vista.TxtProveedor.setText("");
-        vista.TxtBuscar.setText("");
-        vista.TxtId.requestFocus();
+        vista.txtFolio.setText("");
+        vista.txtNombre.setText("");
+        vista.txtPrecio.setText("");
+        vista.JdcCaducidad.setDate(new java.util.Date());
+        vista.txtCantidad.setText("");
+        vista.txtProveedor.setText("");
+        
     }
 
     private boolean validar() {
-        try {
-            if (vista.TxtNombre.getText().trim().isEmpty()
-             || vista.TxtPrecio.getText().trim().isEmpty()
-             || vista.JdcCaducidad.getDate() == null
-             || vista.TxtCantidad.getText().trim().isEmpty())
+        try{
+            if(vista.txtFolio.getText().trim().isEmpty()
+            || vista.txtNombre.getText().trim().isEmpty()
+            || vista.txtPrecio.getText().trim().isEmpty()
+            || vista.txtCantidad.getText().trim().isEmpty()
+            || vista.txtProveedor.getText().trim().isEmpty()
+            || vista.JdcCaducidad.getDate() == null)
                 return false;
-
-            Double.parseDouble(vista.TxtPrecio.getText().trim());
-            Integer.parseInt(vista.TxtCantidad.getText().trim());
+            Float.parseFloat(vista.txtPrecio.getText().trim());
+            Integer.parseInt(vista.txtCantidad.getText().trim());
             return true;
-        } catch (NumberFormatException ex) { return false; }
+        } catch(NumberFormatException ex){
+            return false;
+        }
+        
     }
 
-    private void leerFormularioEnModelo() {
-        modelo.setNombre(vista.TxtNombre.getText().trim());
-        modelo.setPrecio(Double.parseDouble(vista.TxtPrecio.getText().trim()));
-        modelo.setFechaCaducidad(vista.JdcCaducidad.getDate());
-        modelo.setCantidad(Integer.parseInt(vista.TxtCantidad.getText().trim()));
-        modelo.setProveedor(vista.TxtProveedor.getText().trim());
-        String id = vista.TxtId.getText().trim();
-        modelo.setIdProducto(id.isEmpty() ? 0 : Integer.parseInt(id));
-    }
-
+    
     private void ponerModeloEnFormulario(Productos p) {
-        vista.TxtId.setText(String.valueOf(p.getIdProducto()));
-        vista.TxtNombre.setText(p.getNombre());
-        vista.TxtPrecio.setText(String.valueOf(p.getPrecio()));
-        vista.JdcCaducidad.setDate(p.getFechaCaducidad());
-        vista.TxtCantidad.setText(String.valueOf(p.getCantidad()));
-        vista.TxtProveedor.setText(p.getProveedor());
+        vista.txtFolio.setText(String.valueOf(p.getFolio()));
+        vista.txtNombre.setText(p.getNombre());
+        vista.txtPrecio.setText(String.valueOf(p.getPrecio()));
+        vista.JdcCaducidad.setDateFormatString(String.valueOf(p.getFechaCaducidad()));
+        vista.txtCantidad.setText(String.valueOf(p.getCantidad()));
+        vista.txtProveedor.setText(p.getProveedor());
     }
 
     private void recargarTabla() {
-        DefaultTableModel m = new DefaultTableModel(
-            new Object[]{"ID","Nombre","Precio","Caducidad","Cantidad","Proveedor"}, 0);
-        vista.TblProductos.setModel(db.mostrarTabla());                    // <<--- USANDO TblProductos
-
-        ResultSet rs = db.todos(0);
-        try {
-            while (rs != null && rs.next()) {
-                m.addRow(new Object[]{
-                    rs.getInt("idProducto"),
-                    rs.getString("nombre"),
-                    rs.getDouble("precio"),
-                    rs.getDate("fechaCaducidad"),
-                    rs.getInt("cantidad"),
-                    rs.getString("proveedor")
-                });
-            }
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(vista, "Error cargando productos: " + e.getMessage(),
-                    "Productos", JOptionPane.ERROR_MESSAGE);
-        } finally { db.cerrar();
-}
+        vista.TblProductos.setModel(db.mostrarTabla());
+        if(db.actualizar(productos) > 0){
+            JOptionPane.showMessageDialog(vista, "Se actualizaron los Productos con folio " + productos.getFolio());
+            recargarTabla();
+        }
+        
     }
 
-    private void buscarPorId() {
-        String idTxt = vista.TxtId.getText().trim();
-        if (idTxt.isEmpty()) {
-            JOptionPane.showMessageDialog(vista, "Ingresa el ID de producto.");
+    private void buscarPorFolio() {
+        String folioTxt = vista.txtFolio.getText().trim();
+        if (folioTxt.isEmpty()) {
+            JOptionPane.showMessageDialog(vista, "Ingresa el Folio de producto.");
             return;
         }
         Productos p = new Productos();
-        p.setIdProducto(Integer.parseInt(idTxt));
+        p.setFolio(vista.txtFolio.getText());
         p = (Productos) db.consultar(p);
-        if (p.getIdProducto() == -1) {
-            JOptionPane.showMessageDialog(vista, "No se encontró ese ID.");
+        if (p.getFolio() == null) {
+            JOptionPane.showMessageDialog(vista, "No se encontró ese Folio.");
         } else {
             ponerModeloEnFormulario(p);
             habilitar();
-            vista.TxtNombre.requestFocus();
+            vista.txtNombre.requestFocus();
         }
+
+    }
+
+    private boolean cerrarVista() {
+        boolean exito = true;
+        int opcion = JOptionPane.showConfirmDialog(vista, "¿ deseas cerrar la vista ?",
+                "Productos", JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE);
+
+        if (opcion == JOptionPane.YES_NO_OPTION) {
+            return exito;
+        }
+        return !exito;
     }
 
     private void guardar() {
-        if (!validar()) { JOptionPane.showMessageDialog(vista, "Completa nombre, precio, fecha y cantidad."); return; }
-        leerFormularioEnModelo();
-
-        int r = (modelo.getIdProducto() == 0) ? db.registrar(modelo) : db.actualizar(modelo);
-        if (r == -1) {
-            JOptionPane.showMessageDialog(vista, "Error al guardar.");
-        } else {
-            JOptionPane.showMessageDialog(vista, "Producto guardado.");
-            recargarTabla();
-            deshabilitar();
-            limpiar();
-        }
+        productos.setFolio(vista.txtFolio.getText());
+        productos.setNombre(vista.txtNombre.getText());
+        productos.setPrecio(Float.parseFloat(vista.txtPrecio.getText()));
+        productos.setFechaCaducidad(this.fechaMysql());
+        productos.setProveedor((vista.txtProveedor.getText()));
+        productos.setCantidad(Integer.parseInt(vista.txtCantidad.getText()));
+        
     }
 
-    private void desactivar() {
-        String idTxt = vista.TxtId.getText().trim();
-        if (idTxt.isEmpty()) { JOptionPane.showMessageDialog(vista, "Ingresa el ID."); return; }
+    private void mostrarDatos() {
+
+        vista.txtFolio.setText((productos.getFolio()));
+        vista.txtNombre.setText(productos.getNombre());
+        vista.txtPrecio.setText(String.valueOf(productos.getPrecio()));
+        
+        vista.txtCantidad.setText(String.valueOf(productos.getCantidad()));
+        vista.txtProveedor.setText(productos.getProveedor());
+
+        try {
+            SimpleDateFormat formato = new SimpleDateFormat("yyyy-MM-dd");
+            Date fecha = formato.parse(productos.getFechaCaducidad());
+            vista.JdcCaducidad.setDate(fecha); 
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(vista, "surgio un error al convertir fecha",
+                    "Pedido", JOptionPane.ERROR_MESSAGE);
+        }
+
+        vista.TblProductos.setModel(db.mostrarTabla());
+
+    }
+
+    private void desActivar() {
+        String idTxt = vista.txtFolio.getText().trim();
+        if (idTxt.isEmpty()) {
+            JOptionPane.showMessageDialog(vista, "Ingresa el Folio.");
+            return;
+        }
         Productos p = new Productos();
-        p.setIdProducto(Integer.parseInt(idTxt));
+        p.setFolio(vista.txtFolio.getText());
         int r = db.desActivar(p);
-        if (r == -1) JOptionPane.showMessageDialog(vista, "No se pudo desactivar.");
-        else {
+        if (r == -1) {
+            JOptionPane.showMessageDialog(vista, "No se pudo desactivar.");
+        } else {
             JOptionPane.showMessageDialog(vista, "Producto desactivado.");
-            recargarTabla(); limpiar(); deshabilitar();
+            recargarTabla();
+            limpiar();
+            deshabilitar();
         }
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        Object s = e.getSource();
-        if (s == vista.BtnNuevo) { habilitar(); limpiar(); vista.TxtNombre.requestFocus(); }
-        else if (s == vista.BtnGuardar) { guardar(); }
-        else if (s == vista.BtnCancelar) { deshabilitar(); limpiar(); }
-        else if (s == vista.BtnBorrar) { desactivar(); }
-        else if (s == vista.BtnLimpiar) { limpiar(); }
-        else if (s == vista.BtnCerrar) { vista.dispose(); }
-        else if (s == vista.BtnBuscar) { buscarPorId(); }
+        if(e.getSource()== vista.BtnLimpiar){
+            limpiar();
+        }
+        
+        if(e.getSource()==vista.BtnCancelar){
+            this.limpiar();
+            this.deshabilitar();
+        }
+        
+        
+        if(e.getSource()==vista.BtnCerrar){
+            
+            if(this.cerrarVista())vista.dispose();
+        }
+        
+        if(e.getSource()==vista.BtnNuevo){
+            this.habilitar();
+            vista.txtFolio.requestFocus();
+        }
+
+        if (e.getSource() == vista.BtnGuardar) {
+
+            Productos prod = null;
+
+            if (this.validar()) {
+                this.guardar();
+                prod = (Productos) db.consultar(productos);
+
+                if (prod == null) {
+
+                    if (db.registrar(productos) > 0) {
+                        JOptionPane.showMessageDialog(vista, "Se registro el folio "
+                                + productos.getFolio() + "Con existo", "Productos",
+                                JOptionPane.INFORMATION_MESSAGE);
+                        
+                        vista.TblProductos.setModel(db.mostrarTabla());
+                    } else {
+                        JOptionPane.showMessageDialog(vista, "No fue posible guardar los productos",
+                                "Productos", JOptionPane.ERROR_MESSAGE);
+                    }
+
+                } else {
+                    if (JOptionPane.showConfirmDialog(vista, "El folio ya existe "
+                            + vista.txtFolio.getText() + "Deseas Actualizar ?", "Productos",
+                            JOptionPane.YES_NO_OPTION,
+                            JOptionPane.QUESTION_MESSAGE) == JOptionPane.YES_OPTION) {
+
+                        this.guardar();
+                        if (db.actualizar(productos) > 0) {
+
+                            JOptionPane.showMessageDialog(vista, "Se actualizaron los productos con folio "
+                                    + productos.getFolio() + productos.getNombre()
+                                    + "Con existo", "Productos", JOptionPane.INFORMATION_MESSAGE);
+                            vista.TblProductos.setModel(db.mostrarTabla());
+                        } else {
+                            JOptionPane.showMessageDialog(vista, "No fue posible actualizar los productos",
+                                    "Productos", JOptionPane.ERROR_MESSAGE);
+                        }
+                    }
+                }
+                this.mostrarDatos();
+                this.limpiar();
+                this.deshabilitar();
+            } else {
+                JOptionPane.showMessageDialog(vista, "Falto capturar informacion");
+                }
+
+        }
+
+        if (e.getSource() == vista.BtnBuscar) {
+            //validar
+            if (vista.txtFolio.getText().equals("")) {
+                JOptionPane.showMessageDialog(vista, "Faltó capturar el folio",
+                        "Productos", JOptionPane.ERROR_MESSAGE);
+                vista.txtFolio.requestFocus();
+            } else {
+
+                productos = new Productos();
+                productos.setFolio(vista.txtFolio.getText());
+                productos = (Productos) db.consultar(productos);
+                if (productos != null) {
+                    this.mostrarDatos();
+                    vista.BtnGuardar.setEnabled(true);
+                    vista.BtnBorrar.setEnabled(true);
+                } else {
+                    JOptionPane.showMessageDialog(vista, "No se encontraron los productos con el folio:",
+                            "Productos", JOptionPane.INFORMATION_MESSAGE);
+                }
+
+                
+            }
+
+        }
+
+        if (e.getSource() == vista.BtnBorrar) {
+
+            if (JOptionPane.showConfirmDialog(vista, "¿Desea deshabilitar el folio? "
+                    + productos.getFolio(), "Productos", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE)
+                    == JOptionPane.YES_OPTION) {
+                db.desActivar(productos);
+                vista.TblProductos.setModel(db.mostrarTabla());
+                this.limpiar();
+            }
+        }
     }
+
+    private String fechaMysql() {
+        String fec = null;
+        Date fechaSeleccionada = vista.JdcCaducidad.getDate();
+
+        if (fechaSeleccionada != null) {
+            SimpleDateFormat formato = new SimpleDateFormat("yyyy-MM-dd");
+            
+            fec = formato.format(fechaSeleccionada);
+        } else {
+            JOptionPane.showMessageDialog(vista, "Se requiere seleccionar una fecha",
+                    "Productos", JOptionPane.INFORMATION_MESSAGE);
+        }
+        return fec;
+    }
+
 }

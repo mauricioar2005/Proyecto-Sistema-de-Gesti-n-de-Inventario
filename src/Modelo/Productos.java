@@ -9,24 +9,24 @@ import java.util.Date;
  * @author mauri
  */
 public class Productos {
-    private int idProducto;
+    private String folio;
     private String nombre;
-    private double precio;
-    private Date fechaCaducidad;
+    private float precio;
+    private String fechaCaducidad;
     private int cantidad;
     private String proveedor;
-    
+
     public Productos() {
-        this.idProducto = 0;
+        this.folio = "";
         this.nombre = "";
-        this.precio = 0;
-        this.fechaCaducidad = new Date();
+        this.precio = 0.0f;
+        this.fechaCaducidad = fechaCaducidad;
         this.cantidad = 0;
         this.proveedor = "";
     }
-
-    public Productos(int idProducto, String nombre, double precio, Date fechaCaducidad, int cantidad, String proveedor) {
-        this.idProducto = idProducto;
+    
+    public Productos(String folio, String nombre, float precio, String fechaCaducidad, int cantidad, String proveedor) {
+        this.folio = folio;
         this.nombre = nombre;
         this.precio = precio;
         this.fechaCaducidad = fechaCaducidad;
@@ -34,9 +34,8 @@ public class Productos {
         this.proveedor = proveedor;
     }
     
-    
     public Productos(Productos x) {
-        this.idProducto = x.idProducto;
+        this.folio = x.folio;
         this.nombre = x.nombre;
         this.precio = x.precio;
         this.fechaCaducidad = x.fechaCaducidad;
@@ -44,13 +43,13 @@ public class Productos {
         this.proveedor = x.proveedor;
     }
     
-    
-    public int getIdProducto() {
-        return idProducto;
+
+    public String getFolio() {
+        return folio;
     }
 
-    public void setIdProducto(int idProducto) {
-        this.idProducto = idProducto;
+    public void setFolio(String folio) {
+        this.folio = folio;
     }
 
     public String getNombre() {
@@ -61,19 +60,19 @@ public class Productos {
         this.nombre = nombre;
     }
 
-    public double getPrecio() {
+    public float getPrecio() {
         return precio;
     }
 
-    public void setPrecio(double precio) {
+    public void setPrecio(float precio) {
         this.precio = precio;
     }
 
-    public Date getFechaCaducidad() {
+    public String getFechaCaducidad() {
         return fechaCaducidad;
     }
 
-    public void setFechaCaducidad(Date fechaCaducidad) {
+    public void setFechaCaducidad(String fechaCaducidad) {
         this.fechaCaducidad = fechaCaducidad;
     }
 
@@ -92,8 +91,5 @@ public class Productos {
     public void setProveedor(String proveedor) {
         this.proveedor = proveedor;
     }
-    
-    
-    
     
 }

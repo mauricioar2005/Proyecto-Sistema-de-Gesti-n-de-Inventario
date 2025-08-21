@@ -1,55 +1,52 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package Modelo;
+
 import java.util.Date;
-/**
- *
- * @author cresp
- */
+
 public class Pedido {
-    private int idPedido;
+    private String folioPedido;        // Integer para AUTO_INCREMENT
     private String nombreCliente;
     private String telefono;
-    private Date fecha;
+    private String fecha;              // null por defecto
     private String nombreProducto;
     private int cantidad;
 
-    public Pedido() {  
-    this.idPedido = 0;
-    this.nombreCliente = "";
-    this.telefono = "";
-    this.fecha = new Date();
-    this.nombreProducto = "";
-    this.cantidad = 0;
-}
-    
-    
-    public Pedido(int idPedido, String nombreCliente, String telefono, Date fecha, String nombreProducto, int cantidad) {
-        this.idPedido = idPedido;
+    public Pedido() {
+        this.folioPedido = "";
+        this.nombreCliente = "";
+        this.telefono = "";
+        this.fecha = null;
+        this.nombreProducto = "";
+        this.cantidad = 0;
+    }
+
+    public Pedido(String folioPedido, String nombreCliente, String telefono, String fecha, String nombreProducto, int cantidad) {
+        this.folioPedido = folioPedido;
         this.nombreCliente = nombreCliente;
         this.telefono = telefono;
         this.fecha = fecha;
         this.nombreProducto = nombreProducto;
         this.cantidad = cantidad;
     }
+    
+    
+    
+    public Pedido(Pedido X) {
+        this.folioPedido = X.folioPedido;
+        this.nombreCliente = X.nombreCliente;
+        this.telefono = X.telefono;
+        this.fecha = X.fecha;
+        this.nombreProducto = X.nombreProducto;
+        this.cantidad = X.cantidad;
+    }
+    
+    
 
-    public Pedido(Pedido x) {
-        this.idPedido = x.idPedido;
-        this.nombreCliente = x.nombreCliente;
-        this.telefono = x.telefono;
-        this.fecha = x.fecha;
-        this.nombreProducto = x.nombreProducto;
-        this.cantidad = x.cantidad;
+    public String getFolioPedido() {
+        return folioPedido;
     }
 
-    public int getIdPedido() {
-        return idPedido;
-    }
-
-    public void setIdPedido(int idPedido) {
-        this.idPedido = idPedido;
+    public void setFolioPedido(String folioPedido) {
+        this.folioPedido = folioPedido;
     }
 
     public String getNombreCliente() {
@@ -68,11 +65,11 @@ public class Pedido {
         this.telefono = telefono;
     }
 
-    public Date getFecha() {
+    public String getFecha() {
         return fecha;
     }
 
-    public void setFecha(Date fecha) {
+    public void setFecha(String fecha) {
         this.fecha = fecha;
     }
 
@@ -91,5 +88,5 @@ public class Pedido {
     public void setCantidad(int cantidad) {
         this.cantidad = cantidad;
     }
-    
-}
+
+}  

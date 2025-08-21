@@ -21,14 +21,14 @@ public class ProductosDB extends ManejadorDB{
     public int crearTabla() {
         this.strConsulta =
             "CREATE TABLE IF NOT EXISTS producto (" +
-            "  idProducto INT PRIMARY KEY AUTO_INCREMENT," +
-            "  nombre           VARCHAR(100) NOT NULL," +
-            "  precio           DOUBLE NOT NULL," +
-            "  fechaCaducidad   DATE NOT NULL," +
-            "  cantidad         INT NOT NULL," +
-            "  proveedor        VARCHAR(100)," +
-            "  status           INT DEFAULT 0" +
-            ");";
+            "idProducto (idProducto INT PRIMARY KEY AUTO_INCREMENT," +
+            "folio VARCHAR(20)," +
+            "nombre VARCHAR(100) NOT NULL," +
+            "precio FLOAT," +
+            "fechaCaducidad DATE," +
+            "cantidad INT NOT NULL," +
+            "proveedor VARCHAR(100)," +
+            "status INT DEFAULT (0));";
         int fila = 0;
         try {
             if (this.abrir()) {
@@ -49,24 +49,24 @@ public class ProductosDB extends ManejadorDB{
         int fila = 0;
         Productos p = (Productos) obj;
 
-        this.strConsulta =
-            "INSERT INTO producto(idProducto, nombre, precio, fechaCaducidad, cantidad, proveedor, status) " +
-            "VALUES (NULL, ?, ?, ?, ?, ?, 0);";
+        this.strConsulta = "INSERT INTO producto VALUES (NULL,?, ?, ?, ?, ?, ?, 0);";
 
         try {
             this.abrir();
             this.pstm = this.conexion.prepareStatement(this.strConsulta);
-            this.pstm.setString(1, p.getNombre());
-            this.pstm.setDouble(2, p.getPrecio());
-            this.pstm.setDate(3, new java.sql.Date(p.getFechaCaducidad().getTime()));
-            this.pstm.setInt(4, p.getCantidad());
-            this.pstm.setString(5, p.getProveedor());
+            
+            this.pstm.setString(1, p.getFolio());
+            this.pstm.setString(2, p.getNombre());
+            this.pstm.setFloat(3, p.getPrecio());
+            this.pstm.setString(4, p.getFechaCaducidad());
+            this.pstm.setInt(5, p.getCantidad());
+            this.pstm.setString(6, p.getProveedor());
 
             fila = this.pstm.executeUpdate();
             this.cerrar();
         } catch (SQLException e) {
-            System.err.println("Error al registrar producto: " + e.getMessage());
             fila = -1;
+            System.err.println("Error al registrar producto: " + e.getMessage());
         }
         return fila;
     }
@@ -79,18 +79,19 @@ public class ProductosDB extends ManejadorDB{
 
         this.strConsulta =
             "UPDATE producto SET nombre = ?, precio = ?, fechaCaducidad = ?, " +
-            "cantidad = ?, proveedor = ? " +
-            "WHERE idProducto = ? AND status = 0";
-
+            "cantidad = ?, proveedor = ?, status = 0 " +
+            "WHERE folio = ?";
+        this.abrir();
         try {
-            this.abrir();
+            
             this.pstm = this.conexion.prepareStatement(this.strConsulta);
             this.pstm.setString(1, p.getNombre());
-            this.pstm.setDouble(2, p.getPrecio());
-            this.pstm.setDate(3, new java.sql.Date(p.getFechaCaducidad().getTime()));
+            this.pstm.setFloat(2, p.getPrecio());
+            this.pstm.setString(3, p.getFechaCaducidad());
             this.pstm.setInt(4, p.getCantidad());
             this.pstm.setString(5, p.getProveedor());
-            this.pstm.setInt(6, p.getIdProducto());
+            this.pstm.setString(6, p.getFolio());
+
 
             fila = this.pstm.executeUpdate();
             this.cerrar();
@@ -106,12 +107,12 @@ public class ProductosDB extends ManejadorDB{
         if (!(obj instanceof Productos)) return 0;
         int fila = 0;
         Productos p = (Productos) obj;
-        this.strConsulta = "UPDATE producto SET status = 0 WHERE idProducto = ?";
+        this.strConsulta = "UPDATE producto SET status = 0 WHERE folio = ?";
         this.abrir();
 
         try {
             this.pstm = this.conexion.prepareStatement(this.strConsulta);
-            this.pstm.setInt(1, p.getIdProducto());
+            this.pstm.setString(1, p.getFolio());
             fila = this.pstm.executeUpdate();
             this.cerrar();
         } catch (SQLException e) {
@@ -126,12 +127,12 @@ public class ProductosDB extends ManejadorDB{
         if (!(obj instanceof Productos)) return 0;
         int fila = 0;
         Productos p = (Productos) obj;
-        this.strConsulta = "UPDATE producto SET status = 1 WHERE idProducto = ?";
+        this.strConsulta = "UPDATE producto SET status = 1 WHERE folio = ?";
         this.abrir();
         
         try {
             this.pstm = this.conexion.prepareStatement(this.strConsulta);
-            this.pstm.setInt(1, p.getIdProducto());
+            this.pstm.setString(1, p.getFolio());
             fila = this.pstm.executeUpdate();
             this.cerrar();
         } catch (SQLException e) {
@@ -146,19 +147,17 @@ public class ProductosDB extends ManejadorDB{
         if (!(obj instanceof Productos)) return null;
         Productos p = (Productos) obj;
         this.strConsulta =
-            "SELECT idProducto, nombre, precio, fechaCaducidad, cantidad, proveedor " +
-            "FROM producto WHERE status = 0 AND idProducto = ?";
+            "SELECT * FROM producto WHERE status = 0 AND folio = ?";
         this.abrir();
         
         try {
             this.pstm = this.conexion.prepareStatement(this.strConsulta);
-            this.pstm.setInt(1, p.getIdProducto());
+            this.pstm.setString(1, p.getFolio());
             registros = this.pstm.executeQuery();
             if (registros.next()) {
                 p.setNombre(registros.getString("nombre"));
-                p.setPrecio(registros.getDouble("precio"));
-                java.sql.Date f = registros.getDate("fechaCaducidad");
-                p.setFechaCaducidad(f == null ? null : new java.util.Date(f.getTime()));
+                p.setPrecio(registros.getFloat("precio"));
+                p.setFechaCaducidad(registros.getString("fechaCaducidad"));
                 p.setCantidad(registros.getInt("cantidad"));
                 p.setProveedor(registros.getString("proveedor"));
             } else p = null;
@@ -171,9 +170,7 @@ public class ProductosDB extends ManejadorDB{
 
     @Override
     public ResultSet todos(int status) {
-        this.strConsulta =
-            "SELECT idProducto, nombre, precio, fechaCaducidad, cantidad, proveedor, status " +
-            "FROM producto WHERE status = ? ORDER BY idProducto DESC";
+        this.strConsulta = "SELECT * FROM producto WHERE status = ?";
         this.abrir();        
         
         try {
@@ -195,9 +192,10 @@ public class ProductosDB extends ManejadorDB{
         try {
             this.pstm = this.conexion.prepareStatement(this.strConsulta);
             this.pstm.setInt(1, status);
+            
             registros = this.pstm.executeQuery();
             if (registros.next()) cantidad = registros.getInt("cantidad");
-            this.cerrar();
+            
         } catch (SQLException e) {
             System.err.println("Error al contar productos: " + e.getMessage());
         }
@@ -209,26 +207,33 @@ public class ProductosDB extends ManejadorDB{
         
         ProductosDB db = new ProductosDB();
         ResultSet reg = db.todos(0);
+        modelo.addColumn("folio");
+        modelo.addColumn("nombre");
+        modelo.addColumn("precio");
+        modelo.addColumn("fechaCaducidad");
+        modelo.addColumn("cantidad");
+        modelo.addColumn("Proveedor");
+        
+        
         
         try{
-            // obtener los campos de la tabla
             ResultSetMetaData metaData = reg.getMetaData();
             int columnas = metaData.getColumnCount();
             
-            // agregar columnas
-            for (int i = 1; i <= columnas; i++){
-                modelo.addColumn(metaData.getColumnLabel(i));
-            }
-            
-            while(reg.next()){
-                Object[] fila = new Object[columnas];
+            modelo.setColumnCount(0);
                 for (int i = 1; i <= columnas; i++){
-                    fila[i-1] = reg.getObject(i);
+                    modelo.addColumn(metaData.getColumnLabel(i));
                 }
-                modelo.addRow(fila); // agregar los registros;
-            }
+
+                while(reg.next()){
+                    Object[] fila = new Object[columnas];
+                    for (int i = 1; i <= columnas; i++){
+                        fila[i - 1] = reg.getObject(i);
+                    }
+                    modelo.addRow(fila); 
+                }
         } catch (SQLException e){
-            System.err.println("Surgio un error " + e.getMessage());
+            System.err.println("Surgio un error" + e.getMessage());
         }
         return modelo;
     }

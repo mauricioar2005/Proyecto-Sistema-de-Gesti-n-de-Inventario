@@ -16,10 +16,10 @@ public abstract class ManejadorDB {
     protected String strConsulta;
     
     // constantes
-    final static String DATABASE = "sistema";
+    final static String DATABASE = "sistema1";
     final static String IP_SERVER = "localhost";
     final static String USER = "root";
-    final static String PASSWORD = "Manu9602";
+    final static String PASSWORD = "NewVegas21";
     final static String URL = "jdbc:mysql://" + IP_SERVER + ":3306/" + DATABASE;
     
     // metodos de peristencias
@@ -43,7 +43,7 @@ public abstract class ManejadorDB {
             conexion = DriverManager.getConnection(URL, USER, PASSWORD);
             if(conexion != null)exito = true;
         }catch(SQLException e){
-            System.err.println("Surgio un error al Abrir la base de datos " + e.getMessage());
+            System.err.println("Surgio un error al abrir la base de datos " + e.getMessage());
         }
         return exito;
     }
