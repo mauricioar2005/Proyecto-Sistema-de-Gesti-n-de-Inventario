@@ -3,18 +3,10 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/cresp/Desktop/MyUsse/proyectofinal/src/Vista/JdlgUsuarios.form</file>
-            <file>file:/C:/Users/cresp/Desktop/MyUsse/proyectofinal/src/Vista/JdlgUsuarios.java</file>
-            <file>file:/C:/Users/cresp/Desktop/MyUsse/proyectofinal/src/Controlador/ControladorProductos.java</file>
-            <file>file:/C:/Users/cresp/Desktop/MyUsse/proyectofinal/src/Vista/JifProductos.java</file>
-            <file>file:/C:/Users/cresp/Desktop/MyUsse/proyectofinal/src/Vista/JifProductos.form</file>
-            <file>file:/C:/Users/cresp/Desktop/MyUsse/proyectofinal/src/Vista/JfMenu.java</file>
-            <file>file:/C:/Users/cresp/Desktop/MyUsse/proyectofinal/src/Vista/JifPedidos.java</file>
-            <file>file:/C:/Users/cresp/Desktop/MyUsse/proyectofinal/src/Modelo/Pedido.java</file>
-            <file>file:/C:/Users/cresp/Desktop/MyUsse/proyectofinal/src/Modelo/PedidoDB.java</file>
             <file>file:/C:/Users/cresp/Desktop/MyUsse/proyectofinal/src/Modelo/ManejadorDB.java</file>
-            <file>file:/C:/Users/cresp/Desktop/MyUsse/proyectofinal/src/Modelo/Productos.java</file>
-            <file>file:/C:/Users/cresp/Desktop/MyUsse/proyectofinal/src/Modelo/ProductosDB.java</file>
+            <file>file:/C:/Users/cresp/Desktop/MyUsse/proyectofinal/src/Modelo/Clientes.java</file>
+            <file>file:/C:/Users/cresp/Desktop/MyUsse/proyectofinal/src/Vista/JifClientes.java</file>
+            <file>file:/C:/Users/cresp/Desktop/MyUsse/proyectofinal/src/Controlador/ControladorClientes.java</file>
         </group>
     </open-files>
 </project-private>
